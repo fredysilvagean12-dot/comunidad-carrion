@@ -1,0 +1,45 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background-color: #ffffff;
+}
+
+/* Header */
+.header {
+  background-color: #1e40af; /* blue-500 */
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+/* Wall */
+.wall {
+  padding: 1rem;
+  background-color: #f9fafb; /* gray-100 */
+  border-radius: 8px;
+}
+
+/* Message */
+.message {
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  background-color: #edf2f7; /* gray-200 */
+  border-radius: 4px;
+}
+
+/* Live Rooms */
+.live-room {
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  background-color: #dbeafe; /* blue-100 */
+  border-radius: 4px;
+}
+
+/* Profile */
+.profile-card {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}

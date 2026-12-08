@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Comunidad Carrión</string>
+    <string name="title_activity_main">Comunidad Carrión</string>
+    <string name="package_name">pe.edu.carrion.comunidad</string>
+    <string name="custom_url_scheme">pe.edu.carrion.comunidad</string>
+</resources>

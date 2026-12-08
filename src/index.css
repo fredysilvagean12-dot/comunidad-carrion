@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --carrion-navy: #0d3b66;
+  --carrion-turquoise: #00a896;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #0f172a;
+  background-color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background-color: #f1f5f9;
+}
+
+.carrion-gradient {
+  background: linear-gradient(135deg, #0d3b66 0%, #00a896 100%);
+}
+
+.carrion-gradient-text {
+  background: linear-gradient(135deg, #0d3b66 0%, #00a896 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

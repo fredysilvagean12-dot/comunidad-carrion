@@ -1,32 +1,79 @@
-# React + TypeScript + Vite
+# Comunidad Carrión
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Red social interactiva para estudiantes y docentes del Instituto Carrión (Lima, Perú): muro de opinión, salas de chat por carrera en tiempo real y stickers académicos.
 
-Currently, two official plugins are available:
+**Creado por Fredy Silva.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- **Frontend:** Vite 8 + React 19 + TypeScript
+- **Estilos:** Tailwind CSS 4
+- **Backend:** Supabase (Auth, PostgreSQL y Realtime)
+- **App móvil:** Capacitor 9 (Android)
+- **Linting:** Oxlint
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Requisitos
 
-## Expanding the Oxlint configuration
+- Node.js 22+
+- Java 21 y Android SDK (solo para compilar el APK)
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Configuración
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+1. Instala dependencias:
+
+   ```bash
+   npm install
+   ```
+
+2. Copia `.env.example` a `.env` y completa las credenciales de Supabase:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   ```
+   VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
+   VITE_SUPABASE_ANON_KEY=tu_anon_key
+   ```
+
+3. Aplica el esquema inicial en el SQL Editor de Supabase (o con `supabase db push`):
+
+   ```
+   supabase/migrations/001_initial_schema.sql
+   ```
+
+4. Levanta el servidor de desarrollo:
+
+   ```bash
+   npm run dev
+   ```
+
+## Scripts
+
+| Comando | Descripción |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo con HMR |
+| `npm run build` | Verifica tipos y compila a `dist/` |
+| `npm run preview` | Previsualiza el build de producción |
+| `npm run lint` | Ejecuta Oxlint |
+
+## Android (Capacitor)
+
+```bash
+npm run build
+npx cap sync android
+cd android && ./gradlew assembleDebug
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+El APK queda en `android/app/build/outputs/apk/debug/app-debug.apk`. El workflow `.github/workflows/build-apk.yml` lo compila automáticamente en GitHub Actions (push a `main` o ejecución manual).
+
+## Estructura
+
+```
+src/
+  components/   AuthScreen, MainApp, AdminMonitor, Badges
+  lib/          supabase, authUtils, communityService, errorLogger, errorBoundary
+supabase/
+  migrations/   Esquema SQL, políticas RLS y Realtime
+android/        Proyecto Android generado por Capacitor
+```
